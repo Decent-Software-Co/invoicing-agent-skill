@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- DRAFT, OPTIONAL html_script path (the default invoice comes from the Apps Script engine + Docs template). Placeholders: {{name}}; the line row between
+     the LINES markers below is repeated per line by scripts/render_pdf.py. -->
+<html><head><meta charset="utf-8"><style>
+@page { size: Letter; margin: 0.6in; }
+body { font-family: "Helvetica Neue", Arial, sans-serif; color:#222; font-size:10.5pt; }
+.top { display:flex; justify-content:space-between; align-items:flex-start; }
+.logo { max-height:70px; max-width:220px; }
+h1 { color: {{brand_color}}; font-size:26pt; margin:0; letter-spacing:1px; }
+.meta td { padding:1px 0 1px 12px; text-align:right; }
+.parties { display:flex; gap:48px; margin:28px 0 18px; }
+.label { color:#888; font-size:8.5pt; text-transform:uppercase; letter-spacing:.5px; }
+table.lines { width:100%; border-collapse:collapse; margin-top:8px; }
+table.lines th { background: {{brand_color}}; color:#fff; text-align:left; padding:6px 8px; font-weight:600; }
+table.lines td { padding:6px 8px; border-bottom:1px solid #eee; vertical-align:top; }
+.num, table.lines th.num { text-align:right; white-space:nowrap; }
+.totals { margin-left:auto; margin-top:12px; }
+.totals td { padding:3px 8px; }
+.grand td { border-top:2px solid {{brand_color}}; font-weight:700; font-size:12pt; }
+.footer { margin-top:32px; font-size:9.5pt; color:#444; white-space:pre-line; }
+.stamp { color:#c0392b; font-size:20pt; font-weight:700; border:3px solid #c0392b; padding:4px 12px; display:inline-block; }
+</style></head><body>
+<div class="top">
+  <div>{{logo_img}}<div style="margin-top:8px;white-space:pre-line"><b>{{business_name}}</b>
+{{business_address}}
+{{business_email}}</div></div>
+  <div style="text-align:right"><h1>{{doc_title}}</h1>{{stamp}}
+    <table class="meta">
+      <tr><td class="label">Number</td><td>{{number}}</td></tr>
+      <tr><td class="label">Date</td><td>{{issue_date}}</td></tr>
+      <tr><td class="label">{{due_label}}</td><td>{{due_date}}</td></tr>
+    </table></div>
+</div>
+<div class="parties">
+  <div><div class="label">Bill to</div><div style="white-space:pre-line"><b>{{client_name}}</b>
+{{client_address}}</div></div>
+</div>
+<table class="lines">
+  <tr><th>Description</th><th class="num">Qty / Hrs</th><th class="num">Rate</th><th class="num">Amount</th></tr>
+  <!--LINES-->
+  <tr><td>{{description}}</td><td class="num">{{quantity}}</td><td class="num">{{unit_price}}</td><td class="num">{{line_subtotal}}</td></tr>
+  <!--/LINES-->
+</table>
+<table class="totals">
+  <tr><td>Subtotal</td><td class="num">{{subtotal}}</td></tr>
+  {{tax_row}}
+  <tr class="grand"><td>{{total_label}}</td><td class="num">{{balance_display}}</td></tr>
+</table>
+<div class="footer">{{notes_to_client}}
+
+{{payment_block}}</div>
+</body></html>
